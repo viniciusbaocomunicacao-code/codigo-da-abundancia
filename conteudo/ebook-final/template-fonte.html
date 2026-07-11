@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Código da Abundância</title>
+<style>
+  @font-face { font-family:'CG'; font-style:normal; font-weight:400 700; src:url(data:font/woff2;base64,__CG_NORMAL__) format('woff2'); }
+  @font-face { font-family:'CG'; font-style:italic; font-weight:400 700; src:url(data:font/woff2;base64,__CG_ITALIC__) format('woff2'); }
+  @font-face { font-family:'Fraunces2'; font-style:normal; font-weight:400 700; src:url(data:font/woff2;base64,__FRAUNCES_NORMAL__) format('woff2'); }
+  @font-face { font-family:'Fraunces2'; font-style:italic; font-weight:400 700; src:url(data:font/woff2;base64,__FRAUNCES_ITALIC__) format('woff2'); }
+  @font-face { font-family:'InterV'; font-style:normal; font-weight:100 900; src:url(data:font/woff2;base64,__INTER__) format('woff2'); }
+
+  :root{
+    --bg:#0d0a1a; --card:#17132a; --secondary:#241c3d; --border:#332a54;
+    --primary:#d4af37; --gold-light:#f0d78c; --gold-dark:#a8842a;
+    --violet:#6c4ff0; --fg:#f5efe3; --fg-2:#cfc6e8; --fg-3:#948bb3;
+  }
+  * { box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'InterV', system-ui, sans-serif;
+    color:#2a2438;
+    background:#fff;
+    font-size:11.5pt;
+    line-height:1.65;
+  }
+
+  @page { size:6in 9in; margin:0; }
+  /* Sheets start on a fresh page but are NOT height-clamped — long chapters
+     flow naturally across multiple physical pages instead of being clipped. */
+  .sheet { width:6in; position:relative; page-break-before:always; }
+  .sheet:first-child { page-break-before:avoid; }
+  .pad { padding:0.85in 0.75in; }
+
+  /* ---------- Dark decorative pages (cover, part dividers, closing) ---------- */
+  .dark {
+    background:var(--bg);
+    color:var(--fg);
+    background-image:
+      radial-gradient(circle at 50% 30%, rgba(240,215,140,0.14), transparent 34%),
+      radial-gradient(circle at 55% 40%, rgba(108,79,240,0.45), transparent 58%);
+  }
+  .dark .grain{ position:absolute; inset:0; opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat:repeat; background-size:48px 48px; }
+
+  .star{ width:20px; height:20px; fill:var(--primary); }
+  .star-lg{ width:34px; height:34px; fill:var(--primary); }
+
+  .cover{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:9in; padding:0 0.6in; }
+  .cover .eyebrow{ font-size:9.5pt; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-light); margin-bottom:26px; }
+  .cover h1{ font-family:'Fraunces2',serif; font-weight:600; font-size:44pt; line-height:1.05; margin:0 0 18px;
+    background:linear-gradient(135deg,var(--gold-light),var(--primary) 55%,var(--gold-dark));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .cover .subtitle{ font-family:'CG',serif; font-style:italic; font-size:14pt; color:var(--fg-2); max-width:4in; margin:0 auto 44px; }
+  .cover .author{ font-size:10.5pt; letter-spacing:0.14em; text-transform:uppercase; color:var(--fg); }
+
+  .part-divider{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:9in; padding:0 0.6in; }
+  .part-divider .num{ font-family:'Fraunces2',serif; font-size:64pt; font-weight:600; color:var(--primary); line-height:1; }
+  .part-divider .label{ font-size:10pt; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-light); margin:18px 0 10px; }
+  .part-divider h2{ font-family:'Fraunces2',serif; font-weight:600; font-size:26pt; margin:0 0 16px; max-width:4in; }
+  .part-divider p{ font-family:'CG',serif; font-style:italic; color:var(--fg-2); font-size:12.5pt; max-width:3.6in; }
+
+  /* ---------- Light content pages ---------- */
+  .content h3.chapter-num{ font-size:9pt; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-dark); margin:0 0 4px; }
+  .content h2.chapter-title{ font-family:'Fraunces2',serif; font-weight:600; font-size:20pt; color:#1c1730; margin:0 0 22px; line-height:1.15; }
+  .content p{ margin:0 0 12px; text-align:justify; hyphens:auto; }
+  .content p.lead::first-letter{ font-family:'Fraunces2',serif; font-size:38pt; font-weight:600; float:left; line-height:0.8; padding-right:6px; padding-top:4px; color:var(--gold-dark); }
+
+  .pull-quote{ font-family:'CG',serif; font-style:italic; font-size:13pt; color:var(--gold-dark); border-left:3px solid var(--primary); padding:4px 0 4px 18px; margin:20px 0; line-height:1.5; }
+  .pull-quote .attr{ display:block; font-family:'InterV',sans-serif; font-style:normal; font-size:8.5pt; letter-spacing:0.08em; text-transform:uppercase; color:#8a8096; margin-top:6px; }
+
+  .tip-box{ background:#f7f0da; border:1px solid #e3d3a0; border-radius:10px; padding:14px 16px; margin:18px 0; font-size:10pt; }
+  .tip-box .tip-label{ display:flex; align-items:center; gap:6px; font-size:8.5pt; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:6px; }
+  .tip-box .tip-label svg{ width:12px; height:12px; fill:var(--gold-dark); }
+
+  .num-list{ list-style:none; margin:14px 0; padding:0; }
+  .num-list li{ display:flex; gap:10px; padding:9px 0; border-bottom:1px solid #ece6d8; font-size:10.5pt; }
+  .num-list li:last-child{ border-bottom:none; }
+  .num-list .n{ font-family:'Fraunces2',serif; font-weight:600; color:var(--gold-dark); width:20px; flex-shrink:0; }
+
+  table.chaldean{ width:100%; border-collapse:collapse; margin:16px 0; font-size:10pt; }
+  table.chaldean td{ border:1px solid #e3ded0; padding:6px 8px; }
+  table.chaldean td.val{ font-family:'Fraunces2',serif; font-weight:600; color:var(--gold-dark); width:24px; text-align:center; }
+
+  .running{ position:absolute; bottom:0.45in; left:0.75in; right:0.75in; display:flex; justify-content:space-between; font-size:8pt; color:#a89bb0; letter-spacing:0.06em; text-transform:uppercase; }
+
+  .crystal-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  .crystal-card{ border:1px solid #e3ded0; border-radius:8px; padding:10px 12px; font-size:9pt; }
+  .crystal-card .n{ font-family:'Fraunces2',serif; font-weight:600; color:var(--gold-dark); font-size:13pt; }
+  .crystal-card .t{ font-weight:700; margin:2px 0 4px; }
+
+  .affirm-card{ border:1px solid #e3d3a0; background:#f7f0da; border-radius:10px; padding:16px; margin:12px 0; font-family:'CG',serif; font-style:italic; font-size:11.5pt; text-align:center; color:#3a2f14; }
+
+  .closing{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:9in; padding:0 0.7in; }
+  .closing h2{ font-family:'Fraunces2',serif; font-weight:600; font-size:24pt; color:var(--gold-light); margin:0 0 20px; }
+  .closing p{ font-size:11pt; color:var(--fg-2); margin:0 0 14px; line-height:1.7; }
+  .closing .final-quote{ font-family:'CG',serif; font-style:italic; font-size:14pt; color:var(--primary); margin:22px 0; }
+  .closing .sig{ font-size:9.5pt; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg); margin-top:14px; }
+</style>
+</head>
+<body>
+
+__BODY__
+
+</body>
+</html>

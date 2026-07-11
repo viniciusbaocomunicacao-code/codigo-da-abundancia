@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Paleta "Código da Abundância" — dourado + cósmico violeta sobre fundo celestial escuro */
+  --color-background: #0d0a1a;
+  --color-foreground: #f5efe3;
+
+  --color-primary: #d4af37;
+  --color-primary-foreground: #1a1305;
+  --color-gold-light: #f0d78c;
+  --color-gold-dark: #a8842a;
+
+  --color-violet: #6c4ff0;
+  --color-violet-soft: #4b3aa8;
+
+  --color-secondary: #241c3d;
+  --color-secondary-foreground: #cfc6e8;
+
+  --color-muted: #1a1530;
+  --color-muted-foreground: #9d94b8;
+
+  --color-card: #17132a;
+  --color-card-foreground: #f5efe3;
+
+  --color-border: #332a54;
+  --color-ring: #d4af37;
+
+  /* Fraunces é a serifada de marca (ligaduras/contraste próximos da referência);
+     Cormorant Garamond fica para citações em itálico. */
+  --font-display: "Fraunces", "Cormorant Garamond", serif;
+  --font-quote: "Cormorant Garamond", "Fraunces", serif;
+  --font-body: "Fraunces", serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+
+  --shadow-gold: 0 0 40px -8px rgba(212, 175, 55, 0.45);
+
+  --animate-reveal: reveal 0.7s ease-out both;
+  --animate-slide-up: slide-up 0.5s ease-out both;
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-ui);
+  }
+}
+
+@layer utilities {
+  .bg-celestial {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(circle at 50% 15%, rgba(240, 215, 140, 0.10), transparent 30%),
+      radial-gradient(circle at 60% 25%, rgba(108, 79, 240, 0.22), transparent 50%),
+      radial-gradient(circle at 20% 85%, rgba(212, 175, 55, 0.06), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(108, 79, 240, 0.10), transparent 45%);
+    position: relative;
+  }
+  .bg-celestial::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .text-gold-gradient {
+    background-image: linear-gradient(135deg, var(--color-gold-light), var(--color-primary) 50%, var(--color-gold-dark));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  .shape-arch {
+    border-radius: 999px 999px 12px 12px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(240, 215, 140, 0.35), transparent 42%),
+      radial-gradient(circle at 50% 55%, rgba(108, 79, 240, 0.7), transparent 68%),
+      var(--color-background);
+    position: relative;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family:'CG'; font-style:normal; font-weight:400 700; src:url(data:font/woff2;base64,__CG_NORMAL__) format('woff2'); }
+  @font-face { font-family:'CG'; font-style:italic; font-weight:400 700; src:url(data:font/woff2;base64,__CG_ITALIC__) format('woff2'); }
+  @font-face { font-family:'Fraunces2'; font-style:normal; font-weight:400 700; src:url(data:font/woff2;base64,__FRAUNCES_NORMAL__) format('woff2'); }
+  @font-face { font-family:'Fraunces2'; font-style:italic; font-weight:400 700; src:url(data:font/woff2;base64,__FRAUNCES_ITALIC__) format('woff2'); }
+  @font-face { font-family:'InterV'; font-style:normal; font-weight:100 900; src:url(data:font/woff2;base64,__INTER__) format('woff2'); }
+
+  :root{
+    --bg:#0d0a1a; --card:#17132a; --secondary:#241c3d; --border:#332a54;
+    --primary:#d4af37; --gold-light:#f0d78c; --gold-dark:#a8842a;
+    --violet:#6c4ff0; --fg:#f5efe3; --fg-2:#cfc6e8; --fg-3:#948bb3;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:#333; font-family:'InterV',sans-serif; }
+
+  .post{
+    width:1080px; height:1350px; position:relative; overflow:hidden;
+    background:var(--bg); color:var(--fg);
+    display:flex; flex-direction:column;
+    margin-bottom:40px;
+  }
+  .post .glow{ position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 50% 32%, rgba(240,215,140,0.16), transparent 32%),
+      radial-gradient(circle at 55% 42%, rgba(108,79,240,0.5), transparent 60%),
+      radial-gradient(circle at 20% 90%, rgba(212,175,55,0.08), transparent 45%);
+  }
+  .post .grain{ position:absolute; inset:0; opacity:0.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat:repeat; background-size:48px 48px; }
+
+  .post .inner{ position:relative; z-index:1; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:90px 100px; }
+
+  .badge{ display:inline-flex; align-items:center; gap:10px; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.3); border-radius:999px; padding:12px 28px; font-size:19px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-light); margin-bottom:44px; }
+  .star{ width:22px; height:22px; fill:var(--primary); }
+
+  h1.headline{ font-family:'Fraunces2',serif; font-weight:600; font-size:76px; line-height:1.08; margin:0 0 30px;
+    background:linear-gradient(135deg,var(--gold-light),var(--primary) 55%,var(--gold-dark));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1.headline.small{ font-size:58px; }
+
+  p.body-text{ font-size:32px; line-height:1.55; color:var(--fg-2); max-width:820px; margin:0; }
+  p.quote{ font-family:'CG',serif; font-style:italic; font-size:44px; line-height:1.4; color:var(--fg); max-width:840px; margin:0; }
+  p.quote .attr{ display:block; font-family:'InterV',sans-serif; font-style:normal; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-light); margin-top:28px; }
+
+  .big-number{ font-family:'Fraunces2',serif; font-weight:600; font-size:220px; line-height:1;
+    background:linear-gradient(135deg,var(--gold-light),var(--primary) 55%,var(--gold-dark));
+    -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:10px; }
+
+  .cta{ display:inline-flex; align-items:center; gap:12px; background:var(--primary); color:#1a1305; font-weight:700; font-size:28px; padding:22px 46px; border-radius:999px; margin-top:48px; }
+
+  .footer-row{ position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; padding:44px 100px; font-size:20px; color:var(--fg-3); letter-spacing:0.06em; text-transform:uppercase; }
+
+  .arch-frame{ width:340px; height:310px; border-radius:999px 999px 20px 20px; margin-bottom:46px;
+    background:
+      radial-gradient(circle at 50% 32%, rgba(240,215,140,0.4), transparent 42%),
+      radial-gradient(circle at 50% 58%, rgba(108,79,240,0.85), transparent 70%),
+      var(--bg);
+    display:flex; align-items:center; justify-content:center; }
+  .arch-frame .num-inside{ font-family:'Fraunces2',serif; font-weight:600; font-size:120px;
+    background:linear-gradient(135deg,var(--gold-light),var(--primary) 55%,var(--gold-dark));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  .list-item{ display:flex; gap:20px; align-items:baseline; text-align:left; max-width:820px; margin:0 auto 18px; font-size:28px; }
+  .list-item .n{ font-family:'Fraunces2',serif; font-weight:600; color:var(--gold-dark); font-size:34px; width:44px; flex-shrink:0; }
+</style>
+</head>
+<body>
+
+<!-- POST 1: Hook / frase de abertura -->
+<div class="post" id="p1">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <span class="badge"><svg class="star" viewBox="0 0 24 24"><path d="M12 0c0.6 5.4 2 8.4 5.4 9.6 -3.4 1.2-4.8 4.2-5.4 9.6 -0.6-5.4-2-8.4-5.4-9.6 3.4-1.2 4.8-4.2 5.4-9.6z" fill="currentColor"/></svg>Código da Abundância</span>
+    <h1 class="headline">Prosperidade não<br/>é sorte.<br/>É frequência.</h1>
+    <p class="body-text">E frequência pode ser lida, compreendida e ajustada — com Numerologia Cabalística.</p>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+<!-- POST 2: Educativo — o que é numerologia cabalística -->
+<div class="post" id="p2">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <span class="badge"><svg class="star" viewBox="0 0 24 24"><path d="M12 0c0.6 5.4 2 8.4 5.4 9.6 -3.4 1.2-4.8 4.2-5.4 9.6 -0.6-5.4-2-8.4-5.4-9.6 3.4-1.2 4.8-4.2 5.4-9.6z" fill="currentColor"/></svg>Você Sabia?</span>
+    <h1 class="headline small">Seu nome tem<br/>um valor numérico</h1>
+    <p class="body-text">A Tabela Caldeu-Hebraica converte cada letra do seu nome em número — e revela talentos que você já carrega desde o nascimento.</p>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+<!-- POST 3: Número 8 spotlight -->
+<div class="post" id="p3">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <div class="arch-frame"><span class="num-inside">8</span></div>
+    <h1 class="headline small">O regente máximo<br/>da gestão material</h1>
+    <p class="body-text">O 8 é o símbolo do infinito na vertical — a dança entre o dar e o receber, o material e o espiritual.</p>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+<!-- POST 4: Dívidas Cármicas hook -->
+<div class="post" id="p4">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <span class="badge"><svg class="star" viewBox="0 0 24 24"><path d="M12 0c0.6 5.4 2 8.4 5.4 9.6 -3.4 1.2-4.8 4.2-5.4 9.6 -0.6-5.4-2-8.4-5.4-9.6 3.4-1.2 4.8-4.2 5.4-9.6z" fill="currentColor"/></svg>Dívidas Cármicas</span>
+    <h1 class="headline small">O dinheiro escorrega<br/>entre os seus dedos?</h1>
+    <p class="body-text">Pode ser a Dívida Cármica 14 — a lição da Temperança. Não é punição. É um aviso do seu mapa.</p>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+<!-- POST 5: Quote — dinheiro amplificador -->
+<div class="post" id="p5">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <p class="quote">"O dinheiro é um amplificador. Ele torna maiores as qualidades que você já tem."<span class="attr">— Margarete Faccioli</span></p>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+<!-- POST 6: Ano Pessoal teaser -->
+<div class="post" id="p6">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <span class="badge"><svg class="star" viewBox="0 0 24 24"><path d="M12 0c0.6 5.4 2 8.4 5.4 9.6 -3.4 1.2-4.8 4.2-5.4 9.6 -0.6-5.4-2-8.4-5.4-9.6 3.4-1.2 4.8-4.2 5.4-9.6z" fill="currentColor"/></svg>Ano Pessoal</span>
+    <h1 class="headline small">Você sabe em qual<br/>ciclo está agora?</h1>
+    <div style="text-align:left; margin-top:20px;">
+      <div class="list-item"><span class="n">1</span><span>Plantio — inaugure projetos</span></div>
+      <div class="list-item"><span class="n">8</span><span>Colheita — realização material</span></div>
+      <div class="list-item"><span class="n">9</span><span>Fechamento — libere o que não serve</span></div>
+    </div>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+<!-- POST 7: Afirmação -->
+<div class="post" id="p7">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <span class="badge"><svg class="star" viewBox="0 0 24 24"><path d="M12 0c0.6 5.4 2 8.4 5.4 9.6 -3.4 1.2-4.8 4.2-5.4 9.6 -0.6-5.4-2-8.4-5.4-9.6 3.4-1.2 4.8-4.2 5.4-9.6z" fill="currentColor"/></svg>Afirmação do Código</span>
+    <p class="quote">"Eu sou o código da minha própria abundância. E a virada já começou."</p>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+<!-- POST 8: CTA — descubra seu mapa -->
+<div class="post" id="p8">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="inner">
+    <span class="badge"><svg class="star" viewBox="0 0 24 24"><path d="M12 0c0.6 5.4 2 8.4 5.4 9.6 -3.4 1.2-4.8 4.2-5.4 9.6 -0.6-5.4-2-8.4-5.4-9.6 3.4-1.2 4.8-4.2 5.4-9.6z" fill="currentColor"/></svg>Gratuito</span>
+    <h1 class="headline small">Descubra seu Mapa<br/>de Abundância</h1>
+    <p class="body-text">Nome completo + data de nascimento. Em 2 minutos, seu DNA Financeiro calculado.</p>
+    <span class="cta">Link na bio →</span>
+  </div>
+  <div class="footer-row"><span>@margaretefaccioli</span><span>Código da Abundância</span></div>
+</div>
+
+</body>
+</html>
