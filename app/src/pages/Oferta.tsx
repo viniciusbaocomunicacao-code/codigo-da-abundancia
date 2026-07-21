@@ -2,10 +2,7 @@ import { Link } from "react-router-dom";
 import { Check, ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StarAccent from "@/components/StarAccent";
-
-// O acesso hoje é direto para /estudo (sem checkout/paywall). Quando houver uma
-// plataforma de pagamento (Hotmart/Kiwify/Stripe), trocar os links abaixo pelo
-// checkout e liberar /estudo só após a confirmação da compra.
+import { HOTMART_CHECKOUT_URL } from "@/lib/config";
 
 const PARTES = [
   { titulo: "Parte 1 — O Despertar do Código", texto: "A metodologia e a simbologia dos números na sua vida financeira." },
@@ -46,12 +43,17 @@ const Oferta = () => {
           número por número, o seu fluxo de prosperidade — com Margarete Faccioli.
         </p>
 
-        <Link to="/estudo">
-          <Button size="lg" className="shadow-gold">
-            Quero meu Código da Abundância
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-        </Link>
+        <div className="space-y-3">
+          <a href={HOTMART_CHECKOUT_URL}>
+            <Button size="lg" className="shadow-gold">
+              Quero meu Código da Abundância
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </a>
+          <p className="text-sm font-ui text-muted-foreground">
+            <span className="text-foreground font-semibold">R$ 27,90</span> · acesso digital imediato
+          </p>
+        </div>
 
         {/* Mockup de capa — trocar por arte final quando houver */}
         <div className="mx-auto w-56 aspect-[3/4] rounded-2xl border border-primary/30 shadow-gold shape-arch flex flex-col items-center justify-center gap-3 p-6">
@@ -122,12 +124,12 @@ const Oferta = () => {
 
       <section className="px-4 py-16 max-w-xl mx-auto text-center space-y-6 bg-gradient-to-b from-primary/10 to-transparent rounded-3xl relative z-10">
         <h2 className="text-2xl font-display text-gold-gradient">Ative seu DNA Financeiro agora</h2>
-        <Link to="/estudo">
+        <a href={HOTMART_CHECKOUT_URL}>
           <Button size="lg" className="shadow-gold">
-            Quero meu Código da Abundância
+            Quero meu Código da Abundância — R$ 27,90
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
-        </Link>
+        </a>
       </section>
 
       <section className="px-4 py-12 max-w-2xl mx-auto space-y-4 relative z-10">

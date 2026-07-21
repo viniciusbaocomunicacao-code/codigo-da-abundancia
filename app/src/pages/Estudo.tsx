@@ -3,8 +3,10 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { Menu, X, ArrowLeft, ArrowRight } from "lucide-react";
 import { EBOOK_SECTIONS, getSectionIndex } from "@/lib/ebook-content";
 import { useReadingProgress } from "@/lib/reading-progress";
+import { useAccessGate } from "@/lib/useAccessGate";
 import ChapterView from "@/components/study/ChapterView";
 import TableOfContents from "@/components/study/TableOfContents";
+import AccessGate from "@/components/study/AccessGate";
 import { Button } from "@/components/ui/button";
 
 const TOTAL = EBOOK_SECTIONS.length;
@@ -14,14 +16,16 @@ const Estudo = () => {
   const navigate = useNavigate();
   const progress = useReadingProgress();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const access = useAccessGate();
 
   useEffect(() => {
+    if (access !== "granted") return;
     if (!sectionId) {
       const target = progress.lastSection && getSectionIndex(progress.lastSection) >= 0 ? progress.lastSection : EBOOK_SECTIONS[0].id;
       navigate(`/estudo/${target}`, { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sectionId]);
+  }, [sectionId, access]);
 
   const index = sectionId ? getSectionIndex(sectionId) : -1;
   const section = index >= 0 ? EBOOK_SECTIONS[index] : null;
@@ -33,6 +37,10 @@ const Estudo = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section?.id]);
+
+  if (access !== "granted") {
+    return <AccessGate status={access === "checking" ? "checking" : "denied"} />;
+  }
 
   if (!section) return null;
 

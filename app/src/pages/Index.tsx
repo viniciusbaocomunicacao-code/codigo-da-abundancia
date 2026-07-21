@@ -8,12 +8,15 @@ import DateStep from '@/components/DateStep';
 import CalculatingScreen from '@/components/CalculatingScreen';
 import StepIndicator from '@/components/StepIndicator';
 import StarAccent from '@/components/StarAccent';
+import AccessGate from '@/components/study/AccessGate';
+import { useAccessGate } from '@/lib/useAccessGate';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const TOTAL_STEPS = 6;
 
 const Index = () => {
+  const access = useAccessGate();
   const [step, setStep] = useState(0);
   const [userName, setUserName] = useState('');
   const [result, setResult] = useState<NumerologyResult | null>(null);
@@ -138,6 +141,10 @@ const Index = () => {
         return null;
     }
   };
+
+  if (access !== 'granted') {
+    return <AccessGate status={access === 'checking' ? 'checking' : 'denied'} />;
+  }
 
   return (
     <div className="min-h-screen bg-celestial relative overflow-hidden">
