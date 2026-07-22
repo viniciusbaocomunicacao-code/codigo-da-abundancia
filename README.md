@@ -13,9 +13,10 @@ gratuita) → checkout Hotmart → produto liberado (quiz + estudo).
    página pública/gratuita, apresenta o produto e leva ao checkout.
 3. **E-book em PDF** (`conteudo/ebook-final/`) — mesmo conteúdo do `/estudo`, em formato
    PDF para download/impressão.
-4. **Criativos para redes sociais** (`conteudo/redes-sociais/`) — 8 posts estáticos e
-   2 carrosséis completos, prontos para publicar (orgânico), + copy de 8 anúncios
-   (`conteudo/copy-vendas/anuncios-8-variacoes.md`, peças visuais ainda pendentes).
+4. **Criativos orgânicos** (`conteudo/redes-sociais/`) — 8 posts estáticos e 2 carrosséis.
+5. **Criativos de anúncio** (`conteudo/redes-sociais/anuncios/`) — 8 variações completas
+   (5 estáticos + 3 carrosséis), com fotos geradas por IA (Kairogen/Flux) + copy
+   (`conteudo/copy-vendas/anuncios-8-variacoes.md`), prontas para subir no gerenciador de anúncios.
 
 ## Estrutura de pastas
 
@@ -27,9 +28,11 @@ conteudo/
   ebook-final/           O e-book diagramado: PDF final + HTML-fonte (editável)
   copy-vendas/           Copy de anúncios e vendas
   redes-sociais/
-    posts-estaticos/     8 posts prontos (1080x1350) + fonte HTML editável
-    carrossel-01-dividas-carmicas/   6 slides
-    carrossel-02-numero-destino/     6 slides
+    posts-estaticos/     8 posts orgânicos prontos (1080x1350) + fonte HTML editável
+    carrossel-01-dividas-carmicas/   6 slides (orgânico)
+    carrossel-02-numero-destino/     6 slides (orgânico)
+    anuncios/            8 variações de anúncio (5 estáticos + 3 carrosséis), fotos IA
+                         em _fotos-geradas-ia/ + fonte HTML editável
 design/
   marca/                 (livre — logo definitivo quando houver)
   fontes/                Os 5 arquivos .woff2 usados em todas as peças (Fraunces,
@@ -69,8 +72,10 @@ direcionamento-visual.md Guia de identidade visual (paleta, tipografia, grafismo
   - **Ainda não configurado em produção** — falta criar o produto na Hotmart, o banco
     Redis na Vercel e ligar as variáveis de ambiente. Checklist completo em
     `docs/configuracao-hotmart-acesso.md`.
-- **8 posts estáticos + 2 carrosséis** (orgânico) + **copy de 8 anúncios** com ângulos
-  diferentes prontos — faltam as peças visuais dos anúncios.
+- **8 posts estáticos + 2 carrosséis orgânicos**, prontos.
+- **8 variações de anúncio** (5 estáticos + 3 carrosséis, 20 peças no total) com fotos
+  geradas por IA (Kairogen, modelo Flux 2 Pro) compostas com a copy e a identidade
+  visual da marca — prontas para subir no Meta Ads/Instagram Ads.
 - Tudo testado no navegador (Playwright), sem erros de console.
 
 ## Próximos passos
@@ -79,9 +84,7 @@ direcionamento-visual.md Guia de identidade visual (paleta, tipografia, grafismo
    Hotmart (R$ 27,90), banco Redis na Vercel, webhook, página de obrigado.
 2. Depois de configurado: atualizar `HOTMART_CHECKOUT_URL` em `app/src/lib/config.ts`
    com o link real de checkout.
-3. Reconectar o MCP **kairogen** (aparece configurado mas não conectado nesta sessão) e
-   gerar as peças visuais dos 8 anúncios a partir da copy já pronta.
-4. Definir logo definitivo (hoje há só o mockup de capa em CSS/estrela como placeholder).
-5. Revisar os textos interpretativos gerados para números sem exemplo explícito no
+3. Definir logo definitivo (hoje há só o mockup de capa em CSS/estrela como placeholder).
+4. Revisar os textos interpretativos gerados para números sem exemplo explícito no
    e-book original (estão sinalizados em `app/src/lib/numerology-content.ts`).
-6. Domínio próprio (opcional) — por ora, mantido em `codigo-da-abundancia-lyart.vercel.app`.
+5. Domínio próprio (opcional) — por ora, mantido em `codigo-da-abundancia-lyart.vercel.app`.
