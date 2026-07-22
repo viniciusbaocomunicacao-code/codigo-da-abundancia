@@ -17,6 +17,10 @@ gratuita) → checkout Hotmart → produto liberado (quiz + estudo).
 5. **Criativos de anúncio** (`conteudo/redes-sociais/anuncios/`) — 8 variações completas
    (5 estáticos + 3 carrosséis), com fotos geradas por IA (Kairogen/Flux) + copy
    (`conteudo/copy-vendas/anuncios-8-variacoes.md`), prontas para subir no gerenciador de anúncios.
+6. **Estratégia de conteúdo PEDAL** (`conteudo/estrategia-pedal-numerologia.md`) — as 50
+   cartas do método PEDAL 2.0 (Felipe Chiaramonte) adaptadas ao nicho, com 2 carrosséis
+   e 1 post novos já produzidos a partir dela (Mitos sobre Numerologia, Glossário Rápido,
+   post de engajamento).
 
 ## Estrutura de pastas
 
@@ -33,6 +37,11 @@ conteudo/
     carrossel-02-numero-destino/     6 slides (orgânico)
     anuncios/            8 variações de anúncio (5 estáticos + 3 carrosséis), fotos IA
                          em _fotos-geradas-ia/ + fonte HTML editável
+    carrossel-03-mitos-numerologia/    6 slides (orgânico, novo)
+    carrossel-04-glossario/            6 slides (orgânico, novo)
+    posts-estaticos-pedal/             posts novos a partir da matriz PEDAL
+  estrategia-pedal-numerologia.md      as 50 cartas do PEDAL 2.0 adaptadas ao nicho
+  02. PEDAL 2.0 ECards....pdf          material de referência original (Felipe Chiaramonte)
 design/
   marca/                 (livre — logo definitivo quando houver)
   fontes/                Os 5 arquivos .woff2 usados em todas as peças (Fraunces,
@@ -76,6 +85,9 @@ direcionamento-visual.md Guia de identidade visual (paleta, tipografia, grafismo
 - **8 variações de anúncio** (5 estáticos + 3 carrosséis, 20 peças no total) com fotos
   geradas por IA (Kairogen, modelo Flux 2 Pro) compostas com a copy e a identidade
   visual da marca — prontas para subir no Meta Ads/Instagram Ads.
+- **Estratégia PEDAL**: as 50 cartas (Promoção, Entretenimento, Debate, Aprendizado,
+  Ligação) adaptadas ao nicho, com recomendação de cadência (cenário "Iniciante") e
+  mix de funil (DIVO). 2 carrosséis + 1 post novos já produzidos a partir dela.
 - Tudo testado no navegador (Playwright), sem erros de console.
 
 ## Próximos passos
